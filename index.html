@@ -60,6 +60,23 @@
 .credential-actions .btn{padding:11px 15px;font-size:13px}
 @media(max-width:760px){.credentials{grid-template-columns:1fr;gap:22px}.credential-body{padding:24px}.credential h3{font-size:25px}.credential-preview{padding:12px}.credential-actions .btn{flex:1 1 auto}#education .section-head .sub{max-width:540px}}
 </style>
+<style>
+
+/* Latest certification: a featured horizontal card above previous courses. */
+.credential.featured{grid-column:1/-1;display:grid;grid-template-columns:1.08fr 1fr;border-color:#776092;background:radial-gradient(ellipse at 100% 0,#3e2c58,transparent 75%),var(--panel)}
+.credential.featured .credential-preview{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid var(--line);display:grid;place-items:center;padding:22px}
+.credential.featured .credential-preview img{height:auto;aspect-ratio:469/310;object-fit:contain}
+.credential.featured .credential-body{padding:32px;min-width:0}
+.credential.featured h3{font-size:clamp(25px,2.7vw,34px);line-height:1.14;letter-spacing:-.035em;margin-bottom:12px}
+.credential-course-name{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 18px;overflow-wrap:anywhere}
+.credential-score{display:flex;gap:14px;align-items:center;padding:17px 0;border-top:1px solid #77609288;border-bottom:1px solid #77609288;margin:20px 0 0}
+.credential-score strong{font-size:36px;line-height:1;color:var(--accent);letter-spacing:-.04em;font-weight:650;white-space:nowrap}
+.credential-score strong span{font-size:20px;color:var(--muted);letter-spacing:0}
+.credential-score p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.credential.featured .credential-actions{padding-top:22px}
+@media(max-width:900px){.credential.featured .credential-body{padding:26px}.credential.featured .credential-actions .btn{padding:10px 12px;font-size:12px}}
+@media(max-width:760px){.credential.featured{grid-template-columns:1fr}.credential.featured .credential-preview{aspect-ratio:469/310;border-right:0;border-bottom:1px solid var(--line);padding:12px}.credential.featured .credential-body{padding:24px}.credential.featured h3{font-size:28px}.credential-score strong{font-size:34px}.credential.featured .credential-actions .btn{font-size:13px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Перейти до вмісту</a>
@@ -88,6 +105,15 @@
 <section id="education" aria-labelledby="education-title">
 <div class="section-head"><div><div class="eyebrow">04 / Навчання та сертифікати</div><h2 id="education-title">Знання, які<br>перетворюю на практику.</h2></div><p class="sub">Продовжую навчання в SEO та застосовую знання у власних і навчальних проєктах.</p></div>
 <div class="credentials">
+<article class="credential featured" aria-labelledby="seo-starter-title">
+<button class="credential-preview" data-certificate="seoStarter" aria-label="Переглянути сертифікат: SEO Starter"><img src="Serpstat-SEO-Starter-certificate.png" width="1173" height="775" alt="Сертифікат Serpstat: Valerii Kopyl, повний стартовий курс SEO, 10 грудня 2026, 113 зі 116 балів" loading="lazy"></button>
+<div class="credential-body"><div class="credential-topline"><span class="credential-issuer">Serpstat Academy</span><time datetime="2026-12-10">10 грудня 2026</time></div>
+<h3 id="seo-starter-title">Повний стартовий курс SEO</h3>
+<p class="credential-course-name" lang="en">The Complete SEO Starter Course: from Beginner to Professional</p>
+<span class="credential-status">Курс завершено</span>
+<div class="credential-score"><strong aria-label="113 / 116">113<span> / 116</span></strong><p>Балів за курс</p></div>
+<div class="credential-actions"><button class="btn" data-certificate="seoStarter">Переглянути сертифікат</button><a class="btn secondary" href="https://app.academyocean.com/verify/ybvA3ZJKRuJbDp7m" target="_blank" rel="noopener noreferrer">Перевірити ↗</a><a class="btn secondary" href="Serpstat-SEO-Starter-certificate.pdf" target="_blank" rel="noopener noreferrer">Сертифікат PDF ↓</a></div></div>
+</article>
 <article class="credential">
 <button class="credential-preview" data-certificate="serpstat" aria-label="Переглянути сертифікат: Serpstat"><img src="Serpstat-certificate.png" width="825" height="545" alt="Сертифікат Serpstat: Валерій Копил, завершено 8 грудня 2026 року" loading="lazy"></button>
 <div class="credential-body"><div class="credential-topline"><span class="credential-issuer">Serpstat Academy</span><time datetime="2026-12-08">8 грудня 2026</time></div><h3>Пошуковий маркетинг</h3><span class="credential-status">Курс завершено</span><p class="credential-description">Завершив курс Serpstat. Сертифікат доступний для перевірки на сайті академії.</p><div class="credential-actions"><button class="btn secondary" data-certificate="serpstat">Переглянути сертифікат</button><a class="btn secondary" href="https://app.academyocean.com/verify/yzyoQ3nrxhmwesTK" target="_blank" rel="noopener noreferrer">Перевірити сертифікат ↗</a></div></div>
@@ -115,6 +141,7 @@
   }));
   const dialog=$('certificate-dialog');
   const certificates={
+    seoStarter:{src:'Serpstat-SEO-Starter-certificate.png',title:'Serpstat Academy · SEO Starter Course',alt:'Сертифікат Serpstat: Valerii Kopyl, повний стартовий курс SEO, 10 грудня 2026, 113 зі 116 балів'},
     serpstat:{src:'Serpstat-certificate.png',title:'Serpstat Academy · Пошуковий маркетинг',alt:'Сертифікат Serpstat: Валерій Копил, завершено 8 грудня 2026 року'},
     webpromo:{src:'certificate.jpg',title:'WebPromoExperts · SEO з AI',alt:'Сертифікат WebPromoExperts: Валерій Копил, SEO з AI, 28.10.2026'}
   };
